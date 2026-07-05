@@ -255,7 +255,7 @@
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand"><a class="brand" href="#home"><span>Aveniq</span><i class="ph-fill ph-leaf brand-leaf" aria-hidden="true"></i></a><p>Simple QR Ordering built for Australian restaurants.</p><div class="footer-trust"><span><i class="ph ph-map-pin" aria-hidden="true"></i> Built in Australia</span><span><i class="ph ph-headset" aria-hidden="true"></i> Australian support</span></div></div>
-        <nav aria-label="Footer navigation"><a href="#home">About Aveniq</a><a href="#pricing">Pricing</a><a href="mailto:hello@aveniq.com.au">Contact</a><a href="mailto:hello@aveniq.com.au?subject=Privacy%20Policy">Privacy Policy</a><a href="mailto:hello@aveniq.com.au?subject=Terms">Terms</a><a href="mailto:hello@aveniq.com.au?subject=Aveniq%20Support">Support</a></nav>
+        <nav aria-label="Footer navigation"><a href="#home">About Aveniq</a><a href="#pricing">Pricing</a><a href="mailto:info@aveniq.com.au">Contact</a><a href="mailto:info@aveniq.com.au?subject=Privacy%20Policy">Privacy Policy</a><a href="mailto:info@aveniq.com.au?subject=Terms">Terms</a><a href="mailto:support@aveniq.com.au?subject=Aveniq%20Support">Support</a></nav>
         <div class="footer-contact"><span><i class="ph ph-storefront" aria-hidden="true"></i> Designed for small restaurants</span><a href="mailto:hello@aveniq.com.au">hello@aveniq.com.au</a><small>30-Day Free Trial · No Credit Card Required</small></div>
       </div>
       <div class="container footer-bottom"><span>© <span id="year"></span> Aveniq Pty Ltd.</span><span>aveniq.com.au</span></div>
@@ -267,8 +267,8 @@
       <span class="section-kicker">30 days free</span>
       <h2 id="trial-title">Start taking QR orders.</h2>
       <p>No credit card. We’ll help you get ready in minutes.</p>
-      <form id="trial-form"><label for="restaurant-name">Restaurant name</label><input id="restaurant-name" name="restaurant" type="text" placeholder="e.g. Sunny Side Cafe" required /><label for="trial-email">Email address</label><input id="trial-email" name="email" type="email" placeholder="you@restaurant.com.au" required /><button class="button button-primary" type="submit">Start My Free Trial</button></form>
-      <div class="form-success" hidden><i class="ph-fill ph-check-circle" aria-hidden="true"></i><h3>You’re ready to begin.</h3><p>Check your email for the next step.</p></div>
+      <form id="trial-form" name="free-trial" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="free-trial" /><input type="hidden" name="subject" value="New Aveniq free trial request" /><p hidden><label>Leave this field empty: <input name="bot-field" /></label></p><label for="restaurant-name">Restaurant name</label><input id="restaurant-name" name="restaurant" type="text" autocomplete="organization" placeholder="e.g. Sunny Side Cafe" required /><label for="trial-email">Email address</label><input id="trial-email" name="email" type="email" autocomplete="email" placeholder="you@restaurant.com.au" required /><button class="button button-primary" type="submit">Start My Free Trial</button></form>
+      <div class="form-success" hidden><i class="ph-fill ph-check-circle" aria-hidden="true"></i><h3>Request received.</h3><p>We’ll contact you with the next step.</p></div>
     </dialog>
 
     <dialog class="demo-modal" aria-labelledby="demo-title">
@@ -277,8 +277,8 @@
       <span class="section-kicker">Friendly, no-pressure demo</span>
       <h2 id="demo-title">See Aveniq in 15 minutes.</h2>
       <p>Tell us about your restaurant and we’ll arrange a suitable time.</p>
-      <form id="demo-form"><label for="demo-name">Your name</label><input id="demo-name" type="text" placeholder="Your name" required /><label for="demo-email">Email address</label><input id="demo-email" type="email" placeholder="you@restaurant.com.au" required /><button class="button button-primary" type="submit">Request a Demo</button></form>
-      <div class="form-success" hidden><i class="ph-fill ph-check-circle" aria-hidden="true"></i><h3>Demo requested.</h3><p>We’ll be in touch shortly.</p></div>
+      <form id="demo-form" name="book-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="book-demo" /><input type="hidden" name="subject" value="New Aveniq demo request" /><p hidden><label>Leave this field empty: <input name="bot-field" /></label></p><label for="demo-name">Your name</label><input id="demo-name" name="name" type="text" autocomplete="name" placeholder="Your name" required /><label for="demo-email">Email address</label><input id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@restaurant.com.au" required /><button class="button button-primary" type="submit">Request a Demo</button></form>
+      <div class="form-success" hidden><i class="ph-fill ph-check-circle" aria-hidden="true"></i><h3>Demo requested.</h3><p>We’ll contact you shortly.</p></div>
     </dialog>
 
     <div class="toast" role="status" aria-live="polite"></div>

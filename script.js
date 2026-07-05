@@ -97,14 +97,36 @@ const completeForm = (form, message) => {
   showToast(message);
 };
 
-document.querySelector("#trial-form").addEventListener("submit", (event) => {
+const submitNetlifyForm = async (event, successMessage) => {
   event.preventDefault();
-  completeForm(event.currentTarget, "Your 30-day trial setup link is on its way.");
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const originalLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = "Sending…";
+
+  try {
+    const response = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString(),
+    });
+    if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+    completeForm(form, successMessage);
+  } catch (error) {
+    console.error(error);
+    showToast("We couldn’t send that request. Please email hello@aveniq.com.au.");
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
+};
+
+document.querySelector("#trial-form").addEventListener("submit", (event) => {
+  submitNetlifyForm(event, "Thanks — we received your free trial request.");
 });
 
 document.querySelector("#demo-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  completeForm(event.currentTarget, "Thanks — we’ll arrange your demo shortly.");
+  submitNetlifyForm(event, "Thanks — we received your demo request.");
 });
 
 const liveDemo = document.querySelector(".live-demo");
